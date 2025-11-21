@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC Online Education Platform</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eaeaea;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        li:before {
+            content: "✓";
+            color: #2a5298;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .subscribe-btn {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        blockquote {
+            background: #f9f9f9;
+            border-left: 4px solid #2a5298;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+
+        cite {
+            display: block;
+            margin-top: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Chatbot Styles */
+        .chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chat-icon {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .chat-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-popup {
+            display: none;
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            max-width: 90vw;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h2 {
+            color: white;
+            border: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .chat-body {
+            height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .bot {
+            background: #f0f2f5;
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .user {
+            background: #2a5298;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .clickable {
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .clickable:hover {
+            background: #e0e5eb;
+        }
+
+        .chat-footer {
+            display: flex;
+            padding: 0.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        #userInput {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+            height: 50px;
+        }
+
+        .send-btn {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 0 1rem;
+            margin-left: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            main {
+                grid-template-columns: 2fr 1fr;
+            }
+            
+            .course-info {
+                grid-column: 1 / 3;
+            }
+            
+            .reviews, .book-reviews {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .chat-popup {
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>UPSC Online Education Platform</h1>
+        <p>Learn from the best resources, completely free or with exclusive premium access!</p>
+    </header>
+
+    <main>
+        <section class="course-info">
+            <h2>Why Subscribe?</h2>
+            <p>Gain access to the following resources:</p>
+            <ul>
+                <li>Comprehensive study notes</li>
+                <li>Suggested books and reading materials</li>
+                <li>Interactive video lectures</li>
+                <li>Mock tests and evaluation</li>
+                <li>Exclusive webinars with toppers</li>
+            </ul>
+            <p><strong>Special Offer:</strong> Free access to selected courses for all users!</p>
+            <button class="subscribe-btn">Subscribe Now</button>
+        </section>
+
+        <section class="reviews">
+            <h2>Topper Reviews</h2>
+            <blockquote>
+                <p>"This platform was my go-to resource for UPSC preparation. The notes and mock tests are outstanding!"
+                </p>
+                <cite>- Priya Singh, UPSC Topper 2022</cite>
+            </blockquote>
+            <blockquote>
+                <p>"Affordable, comprehensive, and easy to use. Highly recommended for every UPSC aspirant."</p>
+                <cite>- Ankit Sharma, UPSC Topper 2021</cite>
+            </blockquote>
+        </section>
+
+        <section class="book-reviews">
+            <h2>Recommended Books</h2>
+            <ul>
+                <li><strong>Indian Polity by M. Laxmikanth:</strong> "Essential for prelims and mains." - Aspirants</li>
+                <li><strong>History of Modern India by Bipan Chandra:</strong> "Covers all key events with clarity."
+                </li>
+                <li><strong>Geography of India by Majid Husain:</strong> "Perfect for both prelims and mains."</li>
+            </ul>
+        </section>
+    </main>
+
+    <div class="chat-container">
+        <button class="chat-icon" onclick="toggleChat()">💬</button>
+        <div class="chat-popup" id="chatPopup">
+            <div class="chat-header">
+                <h2>UPSC Assistant</h2>
+                <button class="close-btn" onclick="toggleChat()">✖</button>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="message bot">Hello! I'm your UPSC preparation assistant. How can I help you today?</div>
+                <div class="message bot clickable" onclick="sendPredefinedMessage('What are your hours of operation?')">What are your hours of operation?</div>
+                <div class="message bot clickable" onclick="sendPredefinedMessage('How can I contact support?')">How can I contact support?</div>
+                <div class="message bot clickable" onclick="sendPredefinedMessage('What services do you provide?')">What services do you provide?</div>
+                <div class="message bot clickable" onclick="sendPredefinedMessage('What is the subscription amount?')">What is the subscription amount?</div>
+                <div class="message bot clickable" onclick="sendPredefinedMessage('What facilities do you provide?')">What facilities do you provide?</div>
+            </div>
+            <div class="chat-footer">
+                <textarea placeholder="Type your message..." id="userInput"></textarea>
+                <button class="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chatbot functionality
+        function toggleChat() {
+            const chatPopup = document.getElementById('chatPopup');
+            chatPopup.style.display = chatPopup.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function sendPredefinedMessage(message) {
+            addMessage(message, 'user');
+            setTimeout(() => {
+                respondToMessage(message);
+            }, 1000);
+        }
+
+        function sendMessage() {
+            const userInput = document.getElementById('userInput');
+            const message = userInput.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                userInput.value = '';
+                
+                setTimeout(() => {
+                    respondToMessage(message);
+                }, 1000);
+            }
+        }
+
+        function addMessage(text, sender) {
+            const chatBody = document.getElementById('chatBody');
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender);
+            messageDiv.textContent = text;
+            chatBody.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function respondToMessage(message) {
+            let response = '';
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('hour') || lowerMessage.includes('operation') || lowerMessage.includes('time')) {
+                response = "We're available 24/7 for your UPSC preparation needs. Our support team is available from 9 AM to 6 PM (IST) on weekdays.";
+            } else if (lowerMessage.includes('contact') || lowerMessage.includes('support')) {
+                response = "You can contact our support team at support@upscplatform.com or call us at +91-9876543210. We're here to help!";
+            } else if (lowerMessage.includes('service') || lowerMessage.includes('provide') || lowerMessage.includes('facilit')) {
+                response = "We provide comprehensive UPSC preparation resources including study materials, video lectures, mock tests, personalized mentorship, and doubt-clearing sessions.";
+            } else if (lowerMessage.includes('amount') || lowerMessage.includes('price') || lowerMessage.includes('cost') || lowerMessage.includes('subscription')) {
+                response = "We offer both free and premium plans. Our premium subscription starts at ₹999/month with access to all resources, personalized mentorship, and priority support.";
+            } else if (lowerMessage.includes('book') || lowerMessage.includes('material')) {
+                response = "We recommend standard UPSC books like Indian Polity by M. Laxmikanth, History of Modern India by Bipan Chandra, and Geography of India by Majid Husain. We also provide comprehensive study notes that cover the entire syllabus.";
+            } else if (lowerMessage.includes('mock') || lowerMessage.includes('test')) {
+                response = "We offer comprehensive mock tests for both prelims and mains with detailed performance analysis. Our tests are designed by UPSC experts and previous toppers.";
+            } else if (lowerMessage.includes('free') || lowerMessage.includes('trial')) {
+                response = "Yes! We offer a 7-day free trial for our premium subscription. You'll get access to all features during this period.";
+            } else if (lowerMessage.includes('syllabus') || lowerMessage.includes('curriculum')) {
+                response = "Our content covers the complete UPSC syllabus including General Studies, Optional Subjects, Essay Writing, and Current Affairs. We regularly update our materials to match the latest exam pattern.";
+            } else if (lowerMessage.includes('mentor') || lowerMessage.includes('guidance')) {
+                response = "We provide personalized mentorship from UPSC experts and previous toppers. They'll help you create a study plan, evaluate your progress, and provide strategic guidance.";
+            } else {
+                response = "I'm here to help with your UPSC preparation queries. You can ask me about our services, subscription plans, study materials, mock tests, or anything else related to UPSC preparation.";
+            }
+            
+            addMessage(response, 'bot');
+        }
+
+        // Allow pressing Enter to send message
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+
+</html> 
